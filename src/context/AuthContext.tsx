@@ -67,11 +67,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     password,
   });
 
-  console.log("SIGNUP RESULT:", data, error);
-
   if (error) throw error;
 
+  // Create profile only if the user has an active session
+  if (data.user && data.session) {
+    const { error: profileError } = await supabase
+      .from("profiles")
+      .upsert({
+        id: data.user.id,
+        email: data.user.email!,
+        role: "customer",
+      });
+
+    if (profileError) {
+      console.error("Profile creation error:", profileError);
+    }
+  }
+
   setUser(data.user ?? null);
+
   return data;
 }, []);
 

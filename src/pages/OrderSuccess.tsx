@@ -1,8 +1,12 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { CheckCircle2, ArrowRight, UserRound } from 'lucide-react';
 
 export default function OrderSuccess() {
-  const orderNumber = `TRD-${Math.floor(100000 + Math.random() * 900000)}`;
+  const { state } = useLocation();
+
+const orderNumber = state?.orderId
+  ? `TRD-${state.orderId.slice(0, 8).toUpperCase()}`
+  : "N/A";
 
   return (
     <div className="min-h-screen bg-white px-4 py-16 text-ink-900 transition-colors duration-300 dark:bg-ink-950 dark:text-white sm:px-6 lg:px-8">
@@ -14,13 +18,13 @@ export default function OrderSuccess() {
 
           <div className="mt-8 text-center">
             <p className="text-sm uppercase tracking-[0.35em] text-gold-600 dark:text-gold-400">
-              TrendWear
+              MensWear
             </p>
             <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">
               Order placed successfully
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-base text-ink-600 dark:text-ink-400 sm:text-lg">
-              Thank you for choosing TrendWear. Your luxury essentials are being prepared for dispatch with care.
+              Thank you for choosing MensWear. Your luxury essentials are being prepared for dispatch with care.
             </p>
           </div>
 

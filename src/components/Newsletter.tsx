@@ -14,7 +14,7 @@ export default function Newsletter() {
     try {
       await subscribeNewsletter(email);
       setStatus('success');
-      setMessage('You are subscribed. Welcome to TrendWear.');
+      setMessage('You are subscribed. Welcome to MensWear.');
       setEmail('');
     } catch {
       setStatus('error');

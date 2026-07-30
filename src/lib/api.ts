@@ -20,9 +20,10 @@ export async function fetchCategories(): Promise<Category[]> {
 export async function fetchFeaturedProducts(): Promise<ProductWithCategory[]> {
   const { data, error } = await supabase
     .from('products')
-    .select('*, category:categories(*)')
-    .eq('is_featured', true)
-    .order('created_at', { ascending: false });
+.select('*, category:categories(*)')
+.eq('is_featured', true)
+.eq('is_deleted', false)
+.order('created_at', { ascending: false });
   if (error) throw error;
   return data ?? [];
 }
@@ -31,9 +32,10 @@ export async function fetchProducts(
   categorySlug?: string
 ): Promise<ProductWithCategory[]> {
   let query = supabase
-    .from('products')
-    .select('*, category:categories(*)')
-    .order('created_at', { ascending: false });
+  .from('products')
+  .select('*, category:categories(*)')
+  .eq('is_deleted', false)
+  .order('created_at', { ascending: false });
 
   if (categorySlug) {
     const { data: cat } = await supabase
@@ -55,9 +57,10 @@ export async function fetchProductBySlug(
 ): Promise<ProductWithCategory | null> {
   const { data, error } = await supabase
     .from('products')
-    .select('*, category:categories(*)')
-    .eq('slug', slug)
-    .maybeSingle();
+.select('*, category:categories(*)')
+.eq('slug', slug)
+.eq('is_deleted', false)
+.maybeSingle();
   if (error) throw error;
   return data;
 }
@@ -233,31 +236,45 @@ export async function createOrder({
   paymentMethod,
   items,
 }: CreateOrderParams): Promise<Order> {
+
+  // Create Order
   const { data: order, error: orderError } = await supabase
     .from("orders")
     .insert({
       user_id: userId,
       total_amount: totalAmount,
       shipping_address: shippingAddress,
+      billing_address: shippingAddress,
       payment_method: paymentMethod,
-      status: "Pending",
+      status: "pending",
     })
     .select()
     .single();
 
   if (orderError) throw orderError;
-  if (!order) throw new Error("Order creation failed.");
 
-  const orderItemsPayload = items.map((item) => ({
-  order_id: order.id,
-  product_id: item.productId,
-  price: item.price,
-  quantity: item.quantity,
-}));
+  if (!order) {
+    throw new Error("Failed to create order");
+  }
 
-  const { error: orderItemsError } = await supabase.from("order_items").insert(orderItemsPayload);
+  // Create Order Items
+  const orderItems = items.map((item) => ({
+    order_id: order.id,
+    product_id: item.productId,
+    product_name: item.name,
+    price: item.price,
+    quantity: item.quantity,
+    image_url: item.imageUrl ?? null,
+    size: item.size ?? null,
+  }));
 
-  if (orderItemsError) throw orderItemsError;
+  const { error: itemError } = await supabase
+    .from("order_items")
+    .insert(orderItems);
+
+  if (itemError) {
+    throw itemError;
+  }
 
   return order;
 }
@@ -276,7 +293,16 @@ export async function fetchUserOrders(userId: string): Promise<Order[]> {
 export async function fetchOrderDetails(orderId: string): Promise<(Order & { order_items: OrderItem[] }) | null> {
   const { data, error } = await supabase
     .from("orders")
-    .select("*, order_items(*)")
+    .select(`
+  *,
+  order_items(
+    *,
+    products(
+      name,
+      image_url
+    )
+  )
+`)
     .eq("id", orderId)
     .single();
 

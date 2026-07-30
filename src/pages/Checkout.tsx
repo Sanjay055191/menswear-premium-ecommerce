@@ -53,7 +53,7 @@ export default function Checkout() {
           </div>
           <h1 className="text-3xl font-semibold">Your bag is empty</h1>
           <p className="mt-3 text-ink-600 dark:text-ink-400">
-            Add a signature piece from TrendWear before completing checkout.
+            Add a signature piece from MensWear before completing checkout.
           </p>
           <Link
             to="/shop"
@@ -90,7 +90,7 @@ export default function Checkout() {
 }
 
 try {
-  await createOrder({
+  const order = await createOrder({
     userId: user.id,
     totalAmount: grandTotal,
     shippingAddress: {
@@ -113,7 +113,11 @@ try {
   });
 
   clear();
-  navigate('/order-success');
+  navigate('/order-success', {
+  state: {
+    orderId: order.id,
+  },
+});
 } catch (error) {
   console.error(error);
   alert('Failed to place order.');
@@ -129,7 +133,7 @@ try {
         <div className="mb-8 flex items-center justify-between">
           <div>
             <p className="text-sm uppercase tracking-[0.35em] text-gold-600 dark:text-gold-400">
-              TrendWear Checkout
+              MensWear Checkout
             </p>
             <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">
               Complete your order
@@ -158,7 +162,7 @@ try {
                 <div>
                   <h2 className="text-lg font-semibold">Customer information</h2>
                   <p className="text-sm text-ink-600 dark:text-ink-400">
-                    Your details stay secure with TrendWear.
+                    Your details stay secure with MensWear.
                   </p>
                 </div>
               </div>

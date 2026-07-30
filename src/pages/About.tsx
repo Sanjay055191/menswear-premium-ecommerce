@@ -31,7 +31,7 @@ export default function About() {
             Menswear made with intention
           </h1>
           <p className="mt-6 text-lg text-ink-600 dark:text-ink-300 leading-relaxed">
-            TrendWear was founded on a simple belief: that a wardrobe should be composed of a few well-chosen pieces, made to be worn for years rather than seasons.
+            MensWear was founded on a simple belief: that a wardrobe should be composed of a few well-chosen pieces, made to be worn for years rather than seasons.
           </p>
         </div>
 

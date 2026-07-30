@@ -33,7 +33,7 @@ export default function ProfileSidebar() {
     try {
       await logout();
     } catch {
-      // Ignore and redirect to login for a graceful sign-out experience.
+      // Ignore and redirect anyway
     } finally {
       navigate('/login');
     }
@@ -45,9 +45,11 @@ export default function ProfileSidebar() {
         <p className="text-xs uppercase tracking-[0.35em] text-gold-600 dark:text-gold-400">
           Account
         </p>
+
         <h2 className="mt-2 text-lg font-semibold text-ink-900 dark:text-white">
           Profile Navigation
         </h2>
+
         <p className="mt-2 text-sm text-ink-600 dark:text-ink-400">
           Manage your wardrobe, orders, and details from one elegant lounge.
         </p>

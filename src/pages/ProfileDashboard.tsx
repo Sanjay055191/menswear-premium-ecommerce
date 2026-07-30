@@ -79,7 +79,7 @@ export default function ProfileDashboard() {
         <div className="mx-auto max-w-3xl rounded-[2rem] border border-ink-200 bg-ink-50 p-10 text-center shadow-sm dark:border-ink-800 dark:bg-ink-900/60">
           <h1 className="text-3xl font-semibold">Access restricted</h1>
           <p className="mt-3 text-ink-600 dark:text-ink-400">
-            Sign in to view your TrendWear dashboard and personal preferences.
+            Sign in to view your MensWear dashboard and personal preferences.
           </p>
           <Link
             to="/login"
@@ -116,7 +116,7 @@ export default function ProfileDashboard() {
               <div>
                 <div className="flex flex-wrap items-center gap-3">
                   <h1 className="text-3xl font-semibold">
-                    {user.user_metadata?.full_name || user.email || 'TrendWear Member'}
+                    {user.user_metadata?.full_name || user.email || 'MensWear Member'}
                   </h1>
                   <span className="inline-flex items-center gap-1 rounded-full border border-gold-500/30 bg-gold-500/10 px-3 py-1 text-sm font-medium text-gold-700 dark:text-gold-300">
                     <BadgeCheck size={14} />
@@ -209,7 +209,7 @@ export default function ProfileDashboard() {
             </div>
             <h2 className="mt-5 text-lg font-semibold text-ink-900 dark:text-white">Logout</h2>
             <p className="mt-2 text-sm text-ink-600 dark:text-ink-400">
-              End your TrendWear session securely
+              End your MensWear session securely
             </p>
             <div className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-red-600 transition-colors group-hover:gap-3 dark:text-red-400">
               Sign out

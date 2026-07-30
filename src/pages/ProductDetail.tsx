@@ -39,7 +39,6 @@ export default function ProductDetail() {
   const [selectedImage, setSelectedImage] = useState(0);
   const [reviews, setReviews] = useState<ProductReview[]>([]);
 const [selectedSize, setSelectedSize] = useState('M');
-const [selectedColor, setSelectedColor] = useState('Black');
   
 const [reviewName, setReviewName] = useState('');
 const [reviewRating, setReviewRating] = useState(5);
@@ -376,40 +375,7 @@ const handleAdd = () => {
     ))}
   </div>
 </div>
-<div className="mt-8">
-  <p className="text-sm font-medium text-ink-900 dark:text-ink-50 mb-3">
-    Select Color
-  </p>
 
-  <div className="flex gap-3 flex-wrap">
-    {[
-      { name: 'Black', color: '#000000' },
-      { name: 'White', color: '#FFFFFF' },
-      { name: 'Blue', color: '#2563EB' },
-      { name: 'Brown', color: '#8B4513' },
-    ].map((item) => (
-      <button
-        key={item.name}
-        type="button"
-        onClick={() => setSelectedColor(item.name)}
-        className={`w-10 h-10 rounded-full border-4 transition-all ${
-          selectedColor === item.name
-            ? 'border-accent-500 scale-110'
-            : 'border-gray-300'
-        }`}
-        style={{ backgroundColor: item.color }}
-        title={item.name}
-      />
-    ))}
-  </div>
-
-  <p className="mt-3 text-sm text-ink-500 dark:text-ink-300">
-    Selected Color:
-    <span className="font-semibold text-ink-900 dark:text-ink-50 ml-1">
-      {selectedColor}
-    </span>
-  </p>
-</div>
 
             <div className="mt-8 rounded-3xl border border-ink-200 dark:border-ink-800 bg-white/70 dark:bg-ink-950/70 p-6">
               <div className="space-y-4">
@@ -428,7 +394,7 @@ const handleAdd = () => {
                     </div>
                     <div className="flex justify-between">
                       <span>Brand</span>
-                      <span>{product.brand ?? 'TrendWear'}</span>
+                      <span>{product.brand ?? 'MensWear'}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Weight</span>
@@ -517,7 +483,7 @@ const handleAdd = () => {
                 </div>
                 <div className="rounded-2xl bg-ink-100 dark:bg-ink-900 p-4">
                   <p className="font-medium text-ink-900 dark:text-ink-50">Brand</p>
-                  <p className="mt-2">{product.brand ?? 'TrendWear'}</p>
+                  <p className="mt-2">{product.brand ?? 'MensWear'}</p>
                 </div>
                 <div className="rounded-2xl bg-ink-100 dark:bg-ink-900 p-4">
                   <p className="font-medium text-ink-900 dark:text-ink-50">Weight</p>

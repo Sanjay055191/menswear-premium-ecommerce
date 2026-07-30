@@ -1,36 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, BadgeCheck, CreditCard, PackageCheck, ShoppingBag, Sparkles } from 'lucide-react';
+import {
+  ArrowLeft,
+  BadgeCheck,
+  CreditCard,
+  PackageCheck,
+  ShoppingBag,
+  Sparkles,
+} from 'lucide-react';
 import ProfileSidebar from '../components/ProfileSidebar';
 
-type OrderStatus = 'Delivered' | 'Processing' | 'Shipped';
+import { fetchOrderDetails } from '../lib/api';
+import type { Order, OrderItem } from '../lib/supabase';
 
-type OrderItem = {
-  id: string;
-  name: string;
-  image_url: string;
-  quantity: number;
-  price: number;
-  size?: string;
-};
 
-type OrderDetailsData = {
-  id: string;
-  date: string;
-  status: OrderStatus;
-  paymentMethod: string;
-  customer: {
-  fullName: string;
-  phone: string;
-  email: string;
-  address: string;
-  city: string;
-  state: string;
-  zip: string;
-  country: string;
-};
-  items: OrderItem[];
-};
 
 
 
@@ -41,36 +24,43 @@ const formatPrice = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value);
 
-const statusClasses: Record<OrderStatus, string> = {
-  Delivered: 'bg-green-100 text-green-700 dark:bg-green-500/10 dark:text-green-300',
-  Processing: 'bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300',
-  Shipped: 'bg-sky-100 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300',
+const statusClasses: Record<string, string> = {
+  delivered: 'bg-green-100 text-green-700 dark:bg-green-500/10 dark:text-green-300',
+  pending: 'bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300',
+  shipped: 'bg-sky-100 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300',
 };
 
 export default function OrderDetails() {
   const { orderId } = useParams();
-  const [order, setOrder] = useState<OrderDetailsData | null>(null);
+  const [order, setOrder] = useState<(Order & { order_items: OrderItem[] }) | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-  const timer = window.setTimeout(() => {
-    const orders = JSON.parse(
-      localStorage.getItem('trendwear-orders') || '[]'
-    );
+  const loadOrder = async () => {
+    if (!orderId) {
+      setLoading(false);
+      return;
+    }
 
-    const foundOrder = orders.find(
-      (order: any) => order.id === orderId
-    );
+    try {
+      const data = await fetchOrderDetails(orderId);
+      setOrder(data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    setOrder(foundOrder || null);
-    setLoading(false);
-  }, 700);
-
-  return () => window.clearTimeout(timer);
+  loadOrder();
 }, [orderId]);
 
   const subtotal = useMemo(
-    () => order?.items.reduce((sum, item) => sum + item.price * item.quantity, 0) ?? 0,
+    () =>
+  order?.order_items.reduce(
+    (sum: number, item: OrderItem) => sum + item.price * item.quantity,
+    0
+  ) ?? 0,
     [order]
   );
   const shipping = subtotal > 0 ? 150 : 0;
@@ -128,7 +118,7 @@ export default function OrderDetails() {
                     Order details
                   </p>
                   <h1 className="mt-2 text-3xl font-semibold">{order.id}</h1>
-                  <p className="mt-2 text-sm text-ink-600 dark:text-ink-400">Placed on {order.date}</p>
+                  <p className="mt-2 text-sm text-ink-600 dark:text-ink-400">Placed on {new Date(order.created_at).toLocaleDateString()}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <span className={`rounded-full px-3 py-1 text-sm font-medium ${statusClasses[order.status]}`}>
@@ -160,17 +150,17 @@ export default function OrderDetails() {
                     <div className="grid gap-4 md:grid-cols-2">
                       <div className="rounded-2xl border border-ink-200 bg-ink-50 p-4 dark:border-ink-800 dark:bg-ink-900/80">
                         <p className="text-sm text-ink-500 dark:text-ink-400">Name</p>
-                        <p className="mt-1 font-semibold text-ink-900 dark:text-white">{order.customer.fullName}</p>
+                        <p className="mt-1 font-semibold text-ink-900 dark:text-white">{order.shipping_address.fullName}</p>
                       </div>
                       <div className="rounded-2xl border border-ink-200 bg-ink-50 p-4 dark:border-ink-800 dark:bg-ink-900/80">
                         <p className="text-sm text-ink-500 dark:text-ink-400">Phone</p>
-                        <p className="mt-1 font-semibold text-ink-900 dark:text-white">{order.customer.phone}</p>
+                        <p className="mt-1 font-semibold text-ink-900 dark:text-white">{order.shipping_address.phone}</p>
                       </div>
                       <div className="rounded-2xl border border-ink-200 bg-ink-50 p-4 dark:border-ink-800 dark:bg-ink-900/80 md:col-span-2">
                         <p className="text-sm text-ink-500 dark:text-ink-400">Payment method</p>
                         <div className="mt-2 flex items-center gap-2 font-semibold text-ink-900 dark:text-white">
                           <CreditCard size={16} className="text-gold-600 dark:text-gold-400" />
-                          {order.paymentMethod}
+                          {order.payment_method}
                         </div>
                       </div>
                     </div>
@@ -189,7 +179,7 @@ export default function OrderDetails() {
                     <div className="rounded-2xl border border-ink-200 bg-ink-50 p-4 dark:border-ink-800 dark:bg-ink-900/80">
                       <p className="text-sm text-ink-500 dark:text-ink-400">Address</p>
                       <p className="mt-2 font-medium text-ink-900 dark:text-white">
-                        {order.customer.address}, {order.customer.city}, {order.customer.state}, {order.customer.zip}, {order.customer.country}
+                        {order.shipping_address.address}, {order.shipping_address.city}, {order.shipping_address.state}, {order.shipping_address.zip}, {order.shipping_address.country}
                       </p>
                     </div>
                   </section>
@@ -206,12 +196,12 @@ export default function OrderDetails() {
                     </div>
 
                     <div className="space-y-4">
-                      {order.items.map((item) => (
+                      {order.order_items.map((item) => (
                         <div key={item.id} className="flex flex-col gap-4 rounded-2xl border border-ink-200 bg-ink-50 p-4 dark:border-ink-800 dark:bg-ink-900/80 sm:flex-row sm:items-center sm:justify-between">
                           <div className="flex items-center gap-4">
-                            <img src={item.image_url} alt={item.name} className="h-16 w-16 rounded-2xl object-cover" />
+                            <img src={item.products?.image_url} alt={item.products?.name} className="h-16 w-16 rounded-2xl object-cover" />
                             <div>
-                              <p className="font-semibold text-ink-900 dark:text-white">{item.name}</p>
+                              <p className="font-semibold text-ink-900 dark:text-white">{item.products?.name}</p>
                               <p className="mt-1 text-sm text-ink-600 dark:text-ink-400">Qty {item.quantity}</p>
                             </div>
                           </div>

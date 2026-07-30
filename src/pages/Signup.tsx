@@ -31,7 +31,7 @@ export default function Signup() {
         <div className="rounded-3xl border border-ink-200 dark:border-ink-800 bg-white/90 dark:bg-ink-950/80 p-8 shadow-xl">
           <h1 className="font-display text-4xl font-light text-ink-900 dark:text-ink-50 mb-4">Sign Up</h1>
           <p className="text-sm text-ink-500 dark:text-ink-400 mb-6">
-            Create your TrendWear account to save favorites and checkout faster.
+            Create your MensWear account to save favorites and checkout faster.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">

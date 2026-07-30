@@ -29,7 +29,7 @@ type WishlistContextValue = {
 
 const WishlistContext = createContext<WishlistContextValue | undefined>(undefined);
 
-const STORAGE_KEY = 'trendwear-wishlist';
+const STORAGE_KEY = 'menswear-wishlist';
 
 export function WishlistProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<WishlistItem[]>(() => {

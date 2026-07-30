@@ -145,7 +145,7 @@ export default function Shop() {
                 value={selectedCategory}
                 onChange={(e) => handleCategoryChange(e.target.value)}
                 aria-label="Filter by category"
-                className="w-full bg-transparent border border-ink-200 dark:border-ink-700 text-sm text-ink-900 dark:text-ink-50 px-3 py-2 focus:outline-none focus:border-accent-500"
+                className="w-full appearance-none rounded-xl bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-700 text-ink-900 dark:text-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-accent-500"
               >
                 <option value="">All Categories</option>
                 {categories.map((cat) => (
@@ -161,7 +161,7 @@ export default function Shop() {
                 value={sort}
                 aria-label="Sort products"
                 onChange={(e) => setSort(e.target.value as SortOption)}
-                className="bg-transparent border border-ink-200 dark:border-ink-700 text-sm text-ink-900 dark:text-ink-50 px-3 py-2 focus:outline-none focus:border-accent-500"
+                className="appearance-none rounded-xl bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-700 text-ink-900 dark:text-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-accent-500"
               >
                 <option value="featured">Featured</option>
                 <option value="low-high">Price: Low to High</option>

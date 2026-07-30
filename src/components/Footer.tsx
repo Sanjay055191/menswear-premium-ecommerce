@@ -29,7 +29,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-8">
           <div className="col-span-2 md:col-span-2">
             <Link to="/" className="font-display text-2xl font-semibold text-white">
-              Trend<span className="text-accent-500">Wear</span>
+               Mens<span className="text-accent-500">Wear</span>
             </Link>
             <p className="mt-4 text-sm text-ink-400 leading-relaxed max-w-xs">
               Considered menswear in natural materials, designed to be worn well and made to last.
@@ -71,7 +71,7 @@ export default function Footer() {
 
         <div className="mt-14 pt-8 border-t border-ink-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-ink-500">
-            &copy; {new Date().getFullYear()} TrendWear. All rights reserved.
+            &copy; {new Date().getFullYear()} MensWear. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a href="#" className="text-xs text-ink-500 hover:text-ink-300 transition-colors">Privacy</a>

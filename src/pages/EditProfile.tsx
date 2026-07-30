@@ -134,7 +134,7 @@ export default function EditProfile() {
         <div className="mx-auto max-w-3xl rounded-[2rem] border border-ink-200 bg-ink-50 p-10 text-center shadow-sm dark:border-ink-800 dark:bg-ink-900/60">
           <h1 className="text-3xl font-semibold">Access restricted</h1>
           <p className="mt-3 text-ink-600 dark:text-ink-400">
-            Sign in to edit your TrendWear profile.
+            Sign in to edit your MensWear profile.
           </p>
           <Link
             to="/login"

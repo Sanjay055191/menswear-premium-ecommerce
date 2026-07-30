@@ -61,7 +61,7 @@ export default function ProductFilters({
           <select
             value={category}
             onChange={(event) => onCategoryChange(event.target.value)}
-            className="mt-2 w-full rounded-2xl border border-ink-200 bg-white px-3 py-2.5 text-sm text-ink-900 outline-none transition focus:border-accent-500 dark:border-ink-700 dark:bg-ink-950 dark:text-ink-50"
+            className="mt-2 w-full rounded-2xl appearance-none border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-ink-900 dark:text-white px-3 py-2.5 outline-none transition focus:ring-2 focus:ring-accent-500"
           >
             <option value="">All Categories</option>
             {categories.map((cat) => (
@@ -103,7 +103,7 @@ export default function ProductFilters({
           <select
             value={sort}
             onChange={(event) => onSortChange(event.target.value as SortOption)}
-            className="mt-2 w-full rounded-2xl border border-ink-200 bg-white px-3 py-2.5 text-sm text-ink-900 outline-none transition focus:border-accent-500 dark:border-ink-700 dark:bg-ink-950 dark:text-ink-50"
+            className="mt-2 w-full rounded-2xl appearance-none border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-ink-900 dark:text-white px-3 py-2.5 outline-none transition focus:ring-2 focus:ring-accent-500"
           >
             <option value="featured">Featured</option>
             <option value="low-high">Price: Low to High</option>
